@@ -1,0 +1,34 @@
+#!/bin/bash
+
+source ../settings/scripts/_common.sh
+source /usr/share/yunohost/helpers
+
+ynh_script_progression "Restoring the app directories..."
+
+ynh_restore "$install_dir"
+ynh_restore "$data_dir"
+chown -R "$app:www-data" "$install_dir"
+chown -R "$app:$app" "$data_dir"
+
+ynh_script_progression "Restoring system configurations related to $app..."
+
+ynh_restore "/etc/nginx/conf.d/$domain.d/$app.conf"
+ynh_restore "/etc/logrotate.d/$app"
+mkdir -p "/var/log/$app"
+chown -R "$app:$app" "/var/log/$app"
+
+for service in management signal relay; do
+    ynh_restore "/etc/systemd/system/$app-$service.service"
+    systemctl enable "$app-$service.service" --quiet
+done
+netbird_register_services
+
+# Dex may have been reinstalled or restored since the backup
+setup_dex
+
+ynh_script_progression "Starting $app's systemd services..."
+
+netbird_services start
+ynh_systemctl --service=nginx --action=reload
+
+ynh_script_progression "Restoration completed for $app"

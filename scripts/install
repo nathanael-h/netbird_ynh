@@ -1,0 +1,37 @@
+#!/bin/bash
+
+source _common.sh
+source ynh_docker_image_extract
+source /usr/share/yunohost/helpers
+
+#=================================================
+# SETUP DEX FOR OIDC
+#=================================================
+ynh_script_progression "Registering $app in Dex..."
+
+setup_dex
+
+#=================================================
+# DOWNLOAD BINARIES AND DASHBOARD
+#=================================================
+ynh_script_progression "Extracting NetBird binaries and dashboard..."
+
+netbird_install_bins
+netbird_configure_dashboard
+
+#=================================================
+# CONFIGURATION
+#=================================================
+ynh_script_progression "Adding $app's configuration and system configurations..."
+
+netbird_secrets
+netbird_add_configs
+
+#=================================================
+# START SYSTEMD SERVICES
+#=================================================
+ynh_script_progression "Starting $app's systemd services..."
+
+netbird_services start
+
+ynh_script_progression "Installation of $app completed"

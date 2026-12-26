@@ -1,0 +1,19 @@
+#:schema https://raw.githubusercontent.com/YunoHost/apps/master/schemas/tests.v1.schema.json
+
+test_format = 1.0
+
+[default]
+
+    exclude = [ "install.private", "change_url" ]
+
+    preinstall = """
+    sudo yunohost tools update apps
+    sudo yunohost domain add dex.domain.tld
+    sudo yunohost app install https://github.com/YunoHost-Apps/dex_ynh/tree/testing --force -a "domain=dex.domain.tld&path=/&oidc_name=&oidc_secret=&oidc_callback"
+    """
+
+    preupgrade = """
+    sudo yunohost app upgrade dex -u https://github.com/YunoHost-Apps/dex_ynh/tree/testing --force
+    """
+
+    args.dex = "dex"

@@ -1,0 +1,87 @@
+#:schema https://raw.githubusercontent.com/YunoHost/apps/master/schemas/manifest.v2.schema.json
+
+packaging_format = 2
+
+id = "netbird"
+name = "NetBird"
+description.en = "WireGuard-based overlay network control server with a web dashboard"
+description.fr = "Serveur de contrôle de réseau overlay basé sur WireGuard, avec un tableau de bord web"
+
+version = "0.86.0~ynh1"
+
+maintainers = []
+
+[upstream]
+license = "AGPL-3.0-only"
+website = "https://netbird.io/"
+admindoc = "https://docs.netbird.io/selfhosted/selfhosted-guide"
+userdoc = "https://docs.netbird.io/"
+code = "https://github.com/netbirdio/netbird"
+
+[integration]
+yunohost = ">= 12.0.9"
+helpers_version = "2.1"
+architectures = ["amd64", "arm64"]
+multi_instance = false
+ldap = false
+sso = false
+disk = "300M"
+ram.build = "200M"
+ram.runtime = "200M"
+
+[install]
+    [install.dex]
+    type = "app"
+    filter = "match(id, '^(dex)(__[0-9+])?$')"
+    ask.en = "Select the Dex app that will handle authentication for NetBird."
+    ask.fr = "Sélectionnez l'app Dex qui gérera l'authentification pour NetBird."
+    help.en = "You need to have at least one instance of Dex installed beforehand on your server."
+    help.fr = "Vous devez avoir au moins une instance de Dex préalablement installée sur votre serveur."
+
+    [install.domain]
+    type = "domain"
+    help.en = "NetBird requires a dedicated domain, with no other app installed on it."
+    help.fr = "NetBird nécessite un domaine dédié, avec aucune autre app installée dessus."
+
+[resources]
+    # Not downloaded: upstream ships the servers and the dashboard as Docker images only,
+    # these sources just carry the versions (and let the autoupdater bump them).
+    [resources.sources.main]
+    url = "https://github.com/netbirdio/netbird/archive/refs/tags/v0.86.0.tar.gz"
+    sha256 = "85ae6800b03b1229cb1d9e5991f8bf1b47a1d35300b341dbd0ca585ad9b9c6a0"
+    prefetch = false
+    autoupdate.strategy = "latest_github_release"
+
+    [resources.sources.dashboard]
+    url = "https://github.com/netbirdio/dashboard/archive/refs/tags/v2.104.0.tar.gz"
+    sha256 = "85830f12aa44f4e06f724185c80c0c49f0ce02548e945c60a44242902d98b70d"
+    prefetch = false
+    autoupdate.upstream = "https://github.com/netbirdio/dashboard"
+    autoupdate.strategy = "latest_github_release"
+
+    [resources.system_user]
+
+    [resources.install_dir]
+    group = "www-data:r-x"
+
+    [resources.data_dir]
+
+    [resources.permissions]
+    main.url = "/"
+    main.allowed = "visitors"
+    main.protected = true
+    main.show_tile = true
+
+    [resources.ports]
+    main.default = 8081
+    signal.default = 10000
+    relay.default = 33080
+    metrics_mgmt.default = 9091
+    metrics_signal.default = 9092
+    metrics_relay.default = 9093
+    health_relay.default = 9094
+    stun.default = 3478
+    stun.exposed = "UDP"
+
+    [resources.apt]
+    packages = "gettext-base, jq, git, openssl, whois"

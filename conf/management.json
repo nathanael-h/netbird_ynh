@@ -1,0 +1,61 @@
+{
+    "Stuns": [
+        {
+            "Proto": "udp",
+            "URI": "stun:__DOMAIN__:__PORT_STUN__",
+            "Username": "",
+            "Password": null
+        }
+    ],
+    "Relay": {
+        "Addresses": ["rels://__DOMAIN__:443/relay"],
+        "CredentialsTTL": "24h",
+        "Secret": "__RELAY_SECRET__"
+    },
+    "Signal": {
+        "Proto": "https",
+        "URI": "__DOMAIN__:443",
+        "Username": "",
+        "Password": null
+    },
+    "ReverseProxy": {
+        "TrustedHTTPProxies": ["127.0.0.1/32", "::1/128"],
+        "TrustedHTTPProxiesCount": 0,
+        "TrustedPeers": ["127.0.0.1/32", "::1/128"]
+    },
+    "Datadir": "__DATA_DIR__",
+    "DataStoreEncryptionKey": "__DATASTORE_KEY__",
+    "StoreConfig": {
+        "Engine": "sqlite"
+    },
+    "EmbeddedIdP": {
+        "Enabled": true,
+        "Issuer": "https://__DOMAIN__/oauth2",
+        "DashboardRedirectURIs": [
+            "https://__DOMAIN__/nb-auth",
+            "https://__DOMAIN__/nb-silent-auth"
+        ],
+        "CLIRedirectURIs": ["http://localhost:53000/"],
+        "DashboardPostLogoutRedirectURIs": ["https://__DOMAIN__/"],
+        "SignKeyRefreshEnabled": true,
+        "SessionCookieEncryptionKey": "__SESSION_KEY__",
+        "LocalAuthDisabled": true,
+        "Owner": {
+            "Email": "__APP__-setup@__DOMAIN__",
+            "Hash": "__OWNER_HASH__"
+        },
+        "StaticConnectors": [
+            {
+                "type": "oidc",
+                "id": "yunohost",
+                "name": "YunoHost",
+                "config": {
+                    "issuer": "__DEX_ISSUER__",
+                    "clientID": "__OIDC_NAME__",
+                    "clientSecret": "__OIDC_SECRET__",
+                    "redirectURI": "https://__DOMAIN__/oauth2/callback"
+                }
+            }
+        ]
+    }
+}

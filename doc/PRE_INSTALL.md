@@ -1,0 +1,3 @@
+- NetBird needs a **dedicated domain** (for example `netbird.domain.tld`), installed at its root, with no other app on it.
+- The [Dex](https://github.com/YunoHost-Apps/dex_ynh) app must be installed first: NetBird uses it to authenticate YunoHost users.
+- UDP port 3478 (STUN) is opened in the YunoHost firewall. If your server is behind a router, forward it too.
