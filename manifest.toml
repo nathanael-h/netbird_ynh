@@ -70,6 +70,8 @@ ram.runtime = "200M"
     main.url = "/"
     main.allowed = "visitors"
     main.protected = true
+    # SSOwat would replace the OIDC client and Bearer credentials with its own Basic header
+    main.auth_header = false
     main.show_tile = true
 
     [resources.ports]
